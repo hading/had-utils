@@ -70,3 +70,8 @@
     (let [f (fn [a b c d] [a b c d])]
       (is (= [1 2 3 4] ((hcore/partial-last f 3 4) 1 2)))
       (is (= ["joe" "bob"] ((hcore/partial-last str/split #" ") "joe bob"))))))
+
+(deftest test-conj-when
+  (testing "We can conj only when a result is truthy"
+    (is (= [1] (hcore/conj-when [1] false)))
+    (is (= [1 2] (hcore/conj-when [1] 2)))))

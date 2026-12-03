@@ -126,3 +126,11 @@ the first two arguments"
   [f & args]
   (reverse-args
    (apply partial (reverse-args f) (reverse args))))
+
+(defn conj-when
+  "If `item` is truthy return the result of conj-ing it
+  on to `collection`. Otherwise just return `collection`"
+  [collection item]
+  (if item
+    (conj collection item)
+    collection))
