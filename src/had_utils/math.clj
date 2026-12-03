@@ -121,3 +121,13 @@ same numbers."
   and return the number of integers it contains."
   [[x y]]
   (inc (abs (- x y))))
+
+(defn origin?
+  "Determine whether `vector` is the origin, i.e. all zeros."
+  [vector]
+  (every? zero? vector))
+
+(defn negate-coordinate
+  "Negate the `n`th coordinate of `vector`."
+  [n vector]
+  (update vector n -))

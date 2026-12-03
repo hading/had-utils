@@ -116,3 +116,15 @@ ranges covering the same numbers"
     (is (= [[1 2] [3 6]]) (hm/combine-ranges [[4 6] [1 2] [3 5]]))
     (is (= [[1.0 3.4] [3.5 6.4] [7.0 8.0]]
            (hm/combine-ranges [[1.0 2.0] [1.5 3.0] [1.2 3.4] [3.5 4.5] [4.0 4.1] [4.4 6.4] [7.0 8.0]])))))
+
+(deftest test-origin?
+  (testing "We can check if a point is the origin"
+    (is (hm/origin? [0 0]))
+    (is (hm/origin? [0 0 0]))
+    (is (not (hm/origin? [0 1])))
+    (is (not (hm/origin? [1 0 3])))))
+
+(deftest test-negate-coordinate
+  (testing "We can negate a specific coordinate of a vector."
+    (is (= [-1 2] (hm/negate-coordinate 0 [1 2])))
+    (is (= [1 -2] (hm/negate-coordinate 1 [1 2])))))
