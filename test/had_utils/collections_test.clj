@@ -193,3 +193,9 @@
     (let [m {:a 2}]
       (is (= {:a 4} (hc/update* m :a 0 + 2)))
       (is (= {:a 2 :b 2} (hc/update* m :b 0 + 2))))))
+
+(deftest test-map-rests
+  (testing "We can map over successive rests of a colletion.")
+  (is (= [] (hc/map-rests identity [])))
+  (is (= [[2 3 4] [3 4] [4]] (hc/map-rests identity (range 2 5))))
+  (is (= [45 45 44 42 39 35 30 24 17 9] (hc/map-rests (partial reduce +) (range 10)))))

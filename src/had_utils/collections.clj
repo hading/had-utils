@@ -3,6 +3,7 @@
    [ubergraph.core :as uc]
    [ubergraph.alg :as ua]
    [had-utils.math :as hm]
+   [had-utils.core :as hcore]
    [clojure.set :as s]))
 
 (defn map-kv
@@ -434,3 +435,10 @@ one dimensional vector"
                 {(first nodes) 1}
                 nodes)
         (get to 0))))
+
+(defn map-rests
+  "Maps `f` over `coll`, `(rest coll)`, etc. until coll is empty,
+  similar to Lisp's mapall, but only for one collection.
+  f is _not_ mapped on the last, empty result."
+  [f coll]
+  (map f (hcore/iterates-while rest coll (comp not empty?))))
